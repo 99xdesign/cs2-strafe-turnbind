@@ -9,7 +9,7 @@ The goal is to provide the turnbind functionality that existed in CS:GO / CS: So
 - Two independent turn sources:
   - **A/D** — uses its own `sens` value
   - **Mouse1 / Mouse2** — uses its own separate `mouse_sens` value
-- Independent enable/disable controls; `F2` stops both sides at once
+- Independent enable/disable controls; `F2` stops both sides and locks them until `F1`
 - Rotation speed in degrees per second, with no upper limit
 - 500 Hz loop with fractional pixel accumulation for smooth movement
 - Settings stored in `a_d_mouse.ini`; every change is saved immediately
@@ -31,7 +31,7 @@ Requirements: Windows 10/11 and MinGW-w64 (for example, install MSYS2 and the pa
    ```
 3. Keep `a_d_mouse.ini` next to `a_d_mouse.exe` and edit the values you want (see Configuration below).
 4. Double-click `a_d_mouse.exe`. A console window opens showing the current status.
-5. Start CS2, then press `F1` (or `Mouse3`/`E`) to enable the A/D side, or `R` to enable the Mouse1/Mouse2 side.
+5. Start CS2, then press `F1` (or `Mouse3`/`E`) to enable the A/D side, or `R` to enable the Mouse1/Mouse2 side. After pressing `F2`, only `F1` can unlock the program again.
 
 Windows SmartScreen may warn about an unsigned executable built locally; choose "More info → Run anyway" if you trust the source and built it yourself.
 
@@ -39,10 +39,10 @@ Windows SmartScreen may warn about an unsigned executable built locally; choose 
 
 | Key | Action |
 | --- | --- |
-| `F1` | Enable the A/D side |
-| `F2` | **Stop both sides** |
-| `Mouse3` (middle button) / `E` | Toggle the A/D side |
-| `R` | Toggle the Mouse1/Mouse2 side |
+| `F1` | Enable the A/D side and unlock after `F2` |
+| `F2` | **Stop both sides and lock; only `F1` unlocks** |
+| `Mouse3` (middle button) / `E` | Toggle the A/D side (ignored while locked) |
+| `R` | Toggle the Mouse1/Mouse2 side (ignored while locked) |
 | `F6` / `F7` | `mouse_sens` +1 / −1 degrees per second |
 | `F9` | Cycle the injection method |
 | `F11` | Type the A/D sensitivity in the console |

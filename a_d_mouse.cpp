@@ -144,7 +144,7 @@ void move_mouse(int dx, Inject method) {
 
 int main() {
     timeBeginPeriod(1);
-    std::cout << "F1 ac | F2 IKISINI kapat | Mouse3 / E A/D ac-kapat | R M1/2 ac-kapat\n"
+    std::cout << "F1 ac (kilidi acar) | F2 IKISINI kapat + kilitle | Mouse3 / E A/D | R M1/2\n"
               << "F6/F7 mouse_sens +/-1 | F9 injection\n"
               << "F11 A/D sens yaz | F12 M1/2 sens yaz | F3 cikis\n";
 
@@ -153,6 +153,7 @@ int main() {
     double sens = 17.6;       // A/D için derece/saniye
     double mouseSens = 64.0;  // Mouse1/Mouse2 için derece/saniye
     bool mouseTurn = true;
+    bool locked = false;  // F2 sonrası: sadece F1 açabilir
     Inject inject = Inject::SendInputApi;
     double moveAccum = 0.0;
     double mouseAccum = 0.0;
@@ -171,6 +172,7 @@ int main() {
                                  aText + " d/s (" + pxText + " px/tick)" +
                                  " | M1/2: " + std::string(mouseTurn ? "[ACIK] " : "[KAPALI] ") +
                                  mText + " d/s" +
+                                 (locked ? " | KILITLI (F1)" : "") +
                                  " | Inj: " + inject_name();
         std::cout << '\r' << line
                   << std::string(line.size() < 84 ? 84 - line.size() : 0, ' ')
@@ -191,9 +193,10 @@ int main() {
     // diskteki eski dosya tarafından ezilmez.
     auto persist = [&]() { if (g_save) g_save(); };
 
-    auto stop_all = [&]() {  // F2: iki tarafı da durdurur
+    auto stop_all = [&]() {  // F2: iki tarafı da durdurur ve kilitler
         enabled = false;
         mouseTurn = false;
+        locked = true;
         moveAccum = 0.0;
         mouseAccum = 0.0;
         print_status();
@@ -213,6 +216,7 @@ int main() {
         mouseSens = cfg.mouseSens;
         mouseTurn = cfg.mouseTurn;
         inject = cfg.inject;
+        locked = false;
         moveAccum = 0.0;
         mouseAccum = 0.0;
         print_status();
@@ -223,11 +227,16 @@ int main() {
     SetConsoleCtrlHandler(console_ctrl, TRUE);
 
     while (true) {
-        if (pressed(VK_F1, f1Down)) { enabled = true; print_status(); persist(); }
+        if (pressed(VK_F1, f1Down)) {
+            locked = false;
+            enabled = true;
+            print_status();
+            persist();
+        }
         if (pressed(VK_F2, f2Down)) stop_all();
         const bool m3Pressed = pressed(VK_MBUTTON, m3Down);
         const bool ePressed = pressed('E', eDown);
-        if (m3Pressed || ePressed) toggle_ad();
+        if (!locked && (m3Pressed || ePressed)) toggle_ad();
         if (pressed(VK_F6, f6Down)) {
             mouseSens += 1.0;  // üst sınır yok
             print_status();
@@ -238,7 +247,8 @@ int main() {
             print_status();
             persist();
         }
-        if (pressed('R', rDown)) {
+        const bool rPressed = pressed('R', rDown);
+        if (!locked && rPressed) {
             mouseTurn = !mouseTurn;
             mouseAccum = 0.0;
             print_status();
