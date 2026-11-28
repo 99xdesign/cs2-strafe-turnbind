@@ -15,6 +15,26 @@ The goal is to provide the turnbind functionality that existed in CS:GO / CS: So
 - Settings stored in `a_d_mouse.ini`; every change is saved immediately
 - Three mouse injection methods: `sendinput`, `mouse_event`, `1px`
 
+## Installation
+
+Requirements: Windows 10/11 and MinGW-w64 (for example, install MSYS2 and the package `mingw-w64-x86_64-gcc`).
+
+1. Clone the repository:
+   ```powershell
+   git clone https://github.com/ekinxdesign-dev/cs2-strafe-turnbind.git
+   cd cs2-strafe-turnbind
+   ```
+2. Build the executable from PowerShell (add your MinGW `bin` folder to `PATH`; adjust the path if MSYS2 is installed elsewhere):
+   ```powershell
+   $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH
+   c++ -O2 -std=c++20 -static -o a_d_mouse.exe a_d_mouse.cpp -lwinmm
+   ```
+3. Keep `a_d_mouse.ini` next to `a_d_mouse.exe` and edit the values you want (see Configuration below).
+4. Double-click `a_d_mouse.exe`. A console window opens showing the current status.
+5. Start CS2, then press `F1` (or `Mouse3`/`E`) to enable the A/D side, or `R` to enable the Mouse1/Mouse2 side.
+
+Windows SmartScreen may warn about an unsigned executable built locally; choose "More info → Run anyway" if you trust the source and built it yourself.
+
 ## Controls
 
 | Key | Action |
