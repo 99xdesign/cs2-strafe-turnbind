@@ -79,21 +79,14 @@ c++ -O2 -std=c++20 -static -o a_d_mouse.exe a_d_mouse.cpp -lwinmm
 
 ## Anti-cheat software
 
-The following is adapted from the disclaimer in [ws-cs2/cs2-turnbinds](https://github.com/ws-cs2/cs2-turnbinds), which this project is conceptually based on:
-
-> The program does not patch or inject anything into the game.
+> This program does not patch, inject into, or modify the game in any way.
 >
-> Apart from simulating mouse input, it does not really do anything suspicious.
+> Apart from simulating mouse input, it does not do anything suspicious.
 >
 > It is fair to say it is about as VAC-bannable as an AutoHotkey script.
 >
-> Anti-cheat software (FACEIT AC, etc.) can easily detect the simulation of mouse movement, and either prevent it or prevent the program from running completely. This is expected — do not actively try to use this program in unintended scenarios.
+> Anti-cheat software (FACEIT AC, etc.) can easily detect simulated mouse movement and may either block it or prevent the program from running at all. This is expected — do not use the program in unintended scenarios.
 >
-> There was a lot of evidence that simulating mouse input was not bannable in CS:GO, and t5mat's turnbind program was used for years. This program does not do anything fundamentally different, but CS2 is a different game, so there may still be a risk.
+> Simulating mouse input was widely considered safe in CS:GO, but CS2 is a different game and the risk may be different.
 
 **We do not endorse or guarantee this tool against VAC or any other anti-cheat system.** Use it at your own risk and only for its intended turnbind / surf purpose.
-
-## Credits
-
-- [ws-cs2/cs2-turnbinds](https://github.com/ws-cs2/cs2-turnbinds) — reference implementation and anti-cheat disclaimer
-- [t5mat/turnbinds](https://github.com/t5mat/turnbinds) — original CS:GO turnbind concept
