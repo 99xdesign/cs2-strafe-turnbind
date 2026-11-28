@@ -1,64 +1,64 @@
 # a_d_mouse — CS2 turnbind
 
-Küçük, harici bir Windows aracı. **A/D** veya **Mouse1/Mouse2** tuşları basılıyken fareyi sola/sağa döndürür. Oyunun hafızasına, dosyalarına veya ağına müdahale etmez; yalnızca Windows girdi API'leri (`SendInput` / `mouse_event`) ile fare hareketi üretir.
+A small external Windows utility. While **A/D** or **Mouse1/Mouse2** are held, it turns the view left or right. It does not patch, inject into, or read the game's memory; it only generates mouse movement through Windows input APIs (`SendInput` / `mouse_event`).
 
-Amaç: CS:GO/CS: Source'ta bulunan, surf haritalarında kullanılan turnbind işlevini CS2 için harici bir uygulamayla sağlamak.
+The goal is to provide the turnbind functionality that existed in CS:GO / CS: Source (useful for completing surf maps) as a standalone external tool for CS2.
 
-## Özellikler
+## Features
 
-- İki bağımsız dönüş kaynağı:
-  - **A/D** → kendi `sens` değeriyle
-  - **Mouse1 / Mouse2** → kendi `mouse_sens` değeriyle
-- Ayrı aç/kapat anahtarları; `F2` ikisini birden durdurur
-- Dönüş hızı derece/saniye cinsinden, üst sınır yok
-- 500 Hz döngü ve kesirli piksel birikimiyle akıcı hareket
-- Ayarlar `a_d_mouse.ini` dosyasında; her değişiklik anında kaydedilir
-- Üç fare enjeksiyon yöntemi: `sendinput`, `mouse_event`, `1px`
+- Two independent turn sources:
+  - **A/D** — uses its own `sens` value
+  - **Mouse1 / Mouse2** — uses its own separate `mouse_sens` value
+- Independent enable/disable controls; `F2` stops both sides at once
+- Rotation speed in degrees per second, with no upper limit
+- 500 Hz loop with fractional pixel accumulation for smooth movement
+- Settings stored in `a_d_mouse.ini`; every change is saved immediately
+- Three mouse injection methods: `sendinput`, `mouse_event`, `1px`
 
-## Tuşlar
+## Controls
 
-| Tuş | İşlev |
+| Key | Action |
 | --- | --- |
-| `F1` | A/D tarafını açar |
-| `F2` | **İki tarafı da** kapatır |
-| `Mouse3` (tekerlek) / `E` | A/D tarafını aç/kapat |
-| `R` | Mouse1/Mouse2 tarafını aç/kapat |
-| `F6` / `F7` | `mouse_sens` +1 / −1 d/s |
-| `F9` | Enjeksiyon yöntemini değiştirir |
-| `F11` | A/D sens değerini konsoldan yazar |
-| `F12` | Mouse1/2 sens değerini konsoldan yazar |
-| `F3` | Çıkış (ayarları kaydeder) |
+| `F1` | Enable the A/D side |
+| `F2` | **Stop both sides** |
+| `Mouse3` (middle button) / `E` | Toggle the A/D side |
+| `R` | Toggle the Mouse1/Mouse2 side |
+| `F6` / `F7` | `mouse_sens` +1 / −1 degrees per second |
+| `F9` | Cycle the injection method |
+| `F11` | Type the A/D sensitivity in the console |
+| `F12` | Type the Mouse1/2 sensitivity in the console |
+| `F3` | Exit (settings are saved) |
 
-## Yapılandırma (`a_d_mouse.ini`)
+## Configuration (`a_d_mouse.ini`)
 
-Dosya her zaman çalıştırılabilir dosyanın yanında aranır. Elle düzenledikten sonra programı yeniden başlatın; çalışırken yapılan değişiklikler zaten otomatik yazılır.
+The file is always read from the folder that contains the executable. If you edit it by hand, restart the program; changes made while it is running are written to disk automatically.
 
 ```ini
-enabled=0        ; 1 = A/D tarafı açık başlasın
-sens=64.0        ; A/D için derece/saniye
-mouse_sens=64.0  ; Mouse1/Mouse2 için derece/saniye
-mouse_turn=1     ; Mouse1/Mouse2 dönüşü açık mı
+enabled=0        ; 1 = start with the A/D side enabled
+sens=64.0        ; A/D rotation speed in degrees per second
+mouse_sens=64.0  ; Mouse1/Mouse2 rotation speed in degrees per second
+mouse_turn=1     ; 1 = Mouse1/Mouse2 turning enabled
 inject=sendinput ; sendinput | mouse_event | 1px
 ```
 
-**Sens kalibrasyonu:** CS2 `m_yaw` değeri 0.022'dir. `1.0` oyun sensi ve `800 DPI` için 1 count ≈ 0.022°, yani **17.6 derece/saniye = 1 inch/s** karşılık gelir. `17.6` değeri bu referans noktasıdır; daha hızlı dönüş için değeri artırın (ör. 64 → ~2900 px/s).
+**Sensitivity calibration:** CS2 uses `m_yaw` 0.022. With in-game sensitivity `1.0` at `800 DPI`, one mouse count is about 0.022°, so **17.6 degrees/second equals 1 inch/second of physical mouse movement**. `17.6` is the reference point; increase the value for faster rotation (for example, 64 is roughly 2900 px/s).
 
-**Enjeksiyon yöntemleri:**
-- `sendinput` — her tickte tek çağrı; en verimli ve varsayılan
-- `mouse_event` — eski Windows API'si
-- `1px` — piksel piksel gönderir; daha pürüzsüz ama daha fazla olay üretir
+**Injection methods:**
+- `sendinput` — one call per tick; most efficient and the default
+- `mouse_event` — the older Windows API
+- `1px` — sends one pixel at a time; smoother but generates many more input events
 
-## Derleme
+## Building
 
-`a_d_mouse.exe` statik olarak derlenmiştir; ek DLL gerekmez. Kaynaktan derlemek için MinGW-w64 gerekir:
+`a_d_mouse.exe` is compiled statically and needs no extra DLLs. To build from source, MinGW-w64 is required:
 
 ```powershell
 $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH
 c++ -O2 -std=c++20 -static -o a_d_mouse.exe a_d_mouse.cpp -lwinmm
 ```
 
-`build.ps1` dosyası aynı komutu çalıştırır.
+`build.ps1` runs the same command.
 
-## Uyarı
+## Disclaimer
 
-Bu bir **girdi otomasyonu** aracıdır. Oyunu patchlemez, hafızaya yazmaz,DLL enjekte etmez; yine de anti-cheat çözümleri yapay fare hareketini algılayabilir veya engelleyebilir. Kullanım tamamen kullanıcının sorumluluğundadır. Yalnızca turnbind/amacı dışında kullanmayın.
+This is an **input automation** tool. It does not modify the game, write to its memory, inject DLLs, or touch the network. Even so, anti-cheat systems may detect or block simulated mouse movement. Use it at your own risk and only for its intended turnbind purpose.
