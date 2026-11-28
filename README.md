@@ -50,14 +50,12 @@ inject=sendinput ; sendinput | mouse_event | 1px
 
 ## Building
 
-No prebuilt binary is included in this repository — build it yourself. The resulting `a_d_mouse.exe` is compiled statically and needs no extra DLLs. MinGW-w64 is required (MSYS2 package `mingw-w64-x86_64-gcc` works). Run `.\build.ps1` from PowerShell; it detects the compiler from PATH or common MSYS2 locations, or build manually:
+No prebuilt binary is included in this repository — build it yourself. The resulting `a_d_mouse.exe` is compiled statically and needs no extra DLLs. MinGW-w64 is required (MSYS2 package `mingw-w64-x86_64-gcc` works). Make sure the MinGW `bin` directory is on `PATH` (adjust the path below for your installation) and run from PowerShell:
 
 ```powershell
 $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH
 c++ -O2 -std=c++20 -static -o a_d_mouse.exe a_d_mouse.cpp -lwinmm
 ```
-
-`build.ps1` runs the same command.
 
 ## Disclaimer
 
