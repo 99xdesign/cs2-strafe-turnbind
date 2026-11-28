@@ -50,7 +50,7 @@ inject=sendinput ; sendinput | mouse_event | 1px
 
 ## Building
 
-`a_d_mouse.exe` is compiled statically and needs no extra DLLs. To build from source, MinGW-w64 is required:
+No prebuilt binary is included in this repository — build it yourself. The resulting `a_d_mouse.exe` is compiled statically and needs no extra DLLs. MinGW-w64 is required:
 
 ```powershell
 $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH
