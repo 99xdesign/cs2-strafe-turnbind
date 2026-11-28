@@ -1,4 +1,4 @@
-# a_d_mouse — CS2 turnbind
+CS2 turnbind
 
 A small external Windows utility. While **A/D** or **Mouse1/Mouse2** are held, it turns the view left or right. It does not patch, inject into, or read the game's memory; it only generates mouse movement through Windows input APIs (`SendInput` / `mouse_event`).
 
