@@ -90,3 +90,7 @@ c++ -O2 -std=c++20 -static -o a_d_mouse.exe a_d_mouse.cpp -lwinmm
 > Simulating mouse input was widely considered safe in CS:GO, but CS2 is a different game and the risk may be different.
 
 **We do not endorse or guarantee this tool against VAC or any other anti-cheat system.** Use it at your own risk and only for its intended turnbind / surf purpose.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
